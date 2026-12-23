@@ -4,14 +4,7 @@ using namespace std;
 
 
 //Quicksort has an average time complexity of \(O(n \log n)\) and a worst-case time complexity of O(n²), with an auxiliary space complexity of \(O(\log n)\) on average
-void qs(vector<int> &arr ,int low,int high){
-    if(low<high){
-        int pindex =partion(arr,low,high);
-        qs(arr,low,pindex-1);
-        qs(arr, pindex+1,high);
-    }
-}
-int partion(vector<int> &arr,int low ,int high){
+int partition(vector<int> &arr,int low ,int high){
     int pivot =arr[low];
     int i=low;
     int j= high;
@@ -26,4 +19,22 @@ int partion(vector<int> &arr,int low ,int high){
     }
     swap(arr[low],arr[j]);
     return j;
+}
+
+void qs(vector<int> &arr ,int low,int high){
+    if(low<high){
+        int pindex = partition(arr,low,high);
+        qs(arr,low,pindex-1);
+        qs(arr, pindex+1,high);
+    }
+}
+
+int main(){
+    vector<int> arr={5,4,3,2,1};
+    qs(arr,0,arr.size()-1);
+    for(size_t i=0;i<arr.size();i++){
+        cout<<arr[i]<<" ";
+    }
+    cout<<'\n';
+    return 0;
 }
