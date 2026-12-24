@@ -60,6 +60,16 @@ int issorted(int n, vector<int> a){
     }
     return true; // Array is sorted
 }
+int removeduplicate(vector<int> &arr ,int n){
+    int i=0;
+    for(int j=1;j<n;j++){
+        if(arr[i]!= arr[j]){
+            arr[i+1]= arr[j];
+            i++;
+        }
+    }
+    return i+1;
+}
 int main(){
     int n;
     cin>>n;
@@ -70,4 +80,5 @@ int main(){
     cout<<largestnumber(arr,n)<<endl;
     cout<<getsecondorderelement(n,arr)[0]<<" "<<getsecondorderelement(n,arr)[1]<<endl;
     cout<<issorted(n,arr)<<endl;
+    cout<<removeduplicate(arr,n)<<endl;
 }
